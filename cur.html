@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Custom Cursor</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background-color: #f0f0f0;
+            cursor: none; 
+        }
+
+        #cursor-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 50px; /* Adjust size as needed */
+            height: 50px;
+            pointer-events: none; /* Let clicks pass through to elements below */
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease-out;
+        }
+
+        #cursor-container img {
+            width: 100%;
+            height: auto;
+        }
+
+        /* Optional: hide custom cursor if mouse leaves the window */
+        .cursor-hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cursor-container">
+        <img id="cursor-img" src="img1-removebg-preview.png" alt="cursor">
+    </div>
+
+    <h1>Move your mouse to see the change!</h1>
+
+    <script>
+        const cursorContainer = document.getElementById('cursor-container');
+        const cursorImg = document.getElementById('cursor-img');
+        
+        // Define your image paths here
+        const staticImg = "img1-removebg-preview.png"; // Image when not moving
+        const movingImg = "img2-removebg-preview.png"; // Image when moving
+
+        let moveTimer;
+
+        window.addEventListener('mousemove', (e) => {
+            // 1. Update the position of the cursor
+            cursorContainer.style.left = e.clientX + 'px';
+            cursorContainer.style.top = e.clientY + 'px';
+
+            // 2. Change to the "moving" image
+            cursorImg.src = movingImg;
+
+            // 3. Clear the timer that sets it back to "static"
+            clearTimeout(moveTimer);
+
+            // 4. If the mouse doesn't move for 100ms, switch back to static image
+            moveTimer = setTimeout(() => {
+                cursorImg.src = staticImg;
+            }, 100);
+        });
+
+        // Hide custom cursor when mouse leaves the browser window
+        document.addEventListener('mouseleave', () => {
+            cursorContainer.classList.add('cursor-hidden');
+        });
+
+        document.addEventListener('mouseenter', () => {
+            cursorContainer.classList.remove('cursor-hidden');
+        });
+    </script>
+</body>
+</html>
